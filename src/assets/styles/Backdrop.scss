@@ -21,10 +21,23 @@
   inset: -12%;
   opacity: 0;
   transform: scale(1.12);
-  transition: opacity 1.6s ease, transform 2.8s var(--ease);
+  /* Leans toward the mouse on the home page: raise 7% to lean further (keep it below 16%) */
+  translate: calc(var(--px, 0) * 7%) calc(var(--py, 0) * 7%);
+  transition: opacity 1.6s ease, transform 2.8s var(--ease), translate 1.4s cubic-bezier(0.2, 0.7, 0.2, 1);
 
   &.is-on { opacity: var(--scene-strength); transform: none; }
 }
+
+/* Soft light that trails behind the mouse */
+.pointer-glow {
+  position: absolute;
+  inset: -50%;
+  opacity: 0;
+  background: radial-gradient(circle closest-side, color-mix(in srgb, var(--sand) 26%, transparent), transparent 42%);
+  translate: calc(var(--px, 0) * 50%) calc(var(--py, 0) * 50%);
+  transition: opacity 1s, translate 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.is-following .pointer-glow { opacity: 1; }
 
 .scene-dusk {
   background:

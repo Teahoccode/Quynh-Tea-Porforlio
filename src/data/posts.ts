@@ -40,6 +40,8 @@ export interface PostSection {
   video?: { youtubeId: string; thumbnail: string; title: string };
   links?: { href: string; label: Text }[];
   network?: Network;
+  /** Shows the playable monkey model */
+  simulation?: boolean;
 }
 
 export interface Post {

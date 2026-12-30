@@ -11,6 +11,7 @@ const navItems = [
   ['Work', '#work'],
   ['Activities', '#activities'],
   ['Contact', '#contact'],
+  ['My space', '#/private'], // password-locked journal, to-do and bucket list
 ];
 
 interface Props {

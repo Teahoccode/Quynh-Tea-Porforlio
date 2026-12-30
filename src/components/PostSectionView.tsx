@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import ForagingSimulation from './ForagingSimulation';
 import { EquationTerm, inLang, Lang, Network, PostSection, postImage } from '../data/posts';
 
 const splitParagraphs = (text: string) => text.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
@@ -108,6 +109,7 @@ function PostSectionView({ slug, section, lang }: { slug: string; section: PostS
         </figure>
       )}
       {section.equation && <Equation terms={section.equation} lang={lang} />}
+      {section.simulation && <ForagingSimulation />}
       {section.network && <NetworkDiagram network={section.network} />}
       {section.figures && (
         <div className={`post-media figures${section.figures.length < 3 ? ' is-even' : ''}`}>

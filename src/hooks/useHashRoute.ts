@@ -2,13 +2,16 @@ import { useEffect, useState } from 'react';
 import { flushSync } from 'react-dom';
 
 const PREFIX = '#/blog/';
+/** Route of the password-locked space, `#/private` */
+export const PRIVATE_PAGE = '/private';
 const COVER = 'post-cover';
 
-/** Slug of the open post, or null on the home page. */
-const readSlug = () =>
-  window.location.hash.startsWith(PREFIX)
-    ? decodeURIComponent(window.location.hash.slice(PREFIX.length))
-    : null;
+/** Slug of the open post, PRIVATE_PAGE, or null on the home page. */
+const readSlug = () => {
+  const { hash } = window.location;
+  if (hash === `#${PRIVATE_PAGE}`) return PRIVATE_PAGE;
+  return hash.startsWith(PREFIX) ? decodeURIComponent(hash.slice(PREFIX.length)) : null;
+};
 
 let navigated = false;
 /** After the first page change, home content must be visible right away so it can be part of the transition. */

@@ -75,3 +75,14 @@ test.each(posts.map((post) => post.slug))('%s has no language switch', (slug) =>
   render(<App />);
   expect(screen.queryByRole('button', { name: 'Tiếng Việt' })).not.toBeInTheDocument();
 });
+
+test('moving a slider in the SCUDEM post solves the model again', () => {
+  window.location.hash = '#/blog/scudem';
+  render(<App />);
+  const miss = () => Number(/ends (\d+) metres/.exec(screen.getByRole('img', { name: /Paths of two monkeys/ }).getAttribute('aria-label')!)![1]);
+  const before = miss();
+  fireEvent.change(screen.getByLabelText(/Honesty of the red monkey/), { target: { value: '1' } });
+  expect(miss()).toBeLessThan(before);
+  fireEvent.click(screen.getByRole('button', { name: 'Back to the values in our slides' }));
+  expect(miss()).toBe(before);
+});

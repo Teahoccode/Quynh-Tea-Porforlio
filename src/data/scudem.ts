@@ -68,6 +68,18 @@ Nhóm mình hình dung hai con khỉ nhện đang tìm thức ăn trong rừng. 
     ],
   },
   {
+    heading: { en: 'Try it yourself', vi: 'Thử tự chơi' },
+    text: {
+      en: `This is our model, solved live in your browser with the same equations and numbers as in our slides. Move a slider and both paths change at once. Then press Play to follow the monkeys through 200 seconds in the forest.
+
+Start with honesty. Pull it down to zero and watch the blue monkey turn away from fruit it had almost reached.`,
+      vi: `Đây là mô hình của nhóm mình, được giải ngay trong trình duyệt của bạn với đúng các phương trình và con số trong slide. Kéo một thanh trượt là cả hai đường đi thay đổi ngay. Rồi bấm Play để theo hai con khỉ suốt 200 giây trong rừng.
+
+Hãy bắt đầu với sự trung thực. Kéo nó về 0 và xem con khỉ xanh quay lưng với trái cây mà nó đã gần tới.`,
+    },
+    simulation: true,
+  },
+  {
     heading: { en: 'What the monkeys taught us', vi: 'Những con khỉ đã dạy tụi mình điều gì' },
     text: {
       en: `We ran the model on a computer to see how detail, honesty and distance change the search. Honesty turned out to matter most, then the level of detail, then distance.

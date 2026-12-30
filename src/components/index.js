@@ -7,3 +7,4 @@ export { default as Work } from "./Work";
 export { default as Activities } from "./Activities";
 export { default as Contact } from "./Contact";
 export { default as PostPage } from "./PostPage";
+export { default as PrivatePage } from "./private/PrivatePage";
