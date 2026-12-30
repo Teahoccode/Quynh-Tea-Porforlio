@@ -1,48 +1,33 @@
-.contact_wrapper svg {
-  font-size: 1em;
-  vertical-align: middle;
-  margin-right: 5px;
-}
+.contact {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(40px, 8vw, 140px);
 
-.contact-form {
-  padding-top: 20px;
+  h2 { margin-bottom: 20px; }
 
-  button {
-    float: right;
-    background-color: white;
-    color: #050f0b;
+  ul { margin-top: 28px; }
+  li a { display: inline-block; padding: 8px 0; text-underline-offset: 5px; text-decoration-color: var(--accent); overflow-wrap: anywhere; }
+
+  form { display: flex; flex-direction: column; }
+  label { margin-bottom: 8px; font-weight: 500; }
+
+  input, textarea {
+    width: 100%;
+    margin-bottom: 22px;
+    padding: 13px 16px;
+    border: 1px solid var(--muted);
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--bg) 78%, transparent);
+    color: var(--text);
+    font: inherit;
+    resize: vertical;
   }
 
-  button:hover {
-    background-color: #5000ca;
-    color: white;
-  }
-
-  fieldset {
-    background-color: white;
-  }
+  [aria-invalid='true'] { margin-bottom: 6px; border-color: var(--accent); }
+  .error { margin-bottom: 18px; color: var(--accent); font-size: 0.95rem; }
+  .button { align-self: flex-start; }
 }
 
-label {
-  font-size: 1.2rem;
-  font-family: 'DomaineDispNar-Medium', sans-serif;
-}
-
-.form-flex {
-  display: flex;
-  gap: 15px;
-  padding-bottom: 15px;
-}
-
-.form-flex .MuiFormControl-root {
-  width: 100%;
-}
-
-form {
-  width: 100% !important;
-}
-
-.body-form {
-  width: 100% !important;
-  margin-bottom: 15px !important;
+@media (max-width: 720px) {
+  .contact { grid-template-columns: 1fr; }
 }

@@ -1,155 +1,84 @@
-.dark-mode .about-section {
-    background-color: rgba(0, 0, 0, 0.2);
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: end;
+  gap: clamp(32px, 5vw, 88px);
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-top: 108px;
+  padding-bottom: clamp(40px, 6vw, 80px);
+
+  h1 {
+    font-size: clamp(3.1rem, 8.2vw, 8rem);
+    line-height: 0.98;
+
+    span { display: block; white-space: nowrap; }
+    span + span { color: var(--accent); }
+  }
+
+  p {
+    max-width: 44ch;
+    margin: 28px 0 32px;
+    font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+  }
 }
 
-.about-section {
-    display: flex;
-    gap: 30px;
-    justify-content: flex-start;
-    align-items: center;
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  .button { margin-right: 12px; }
+}
+
+/* Dome-shaped window, after the spire in the palette picture */
+.hero-portrait {
+  align-self: center;
+  justify-self: end;
+  position: relative;
+  width: min(100%, 430px);
+  max-height: calc(100dvh - 180px);
+  aspect-ratio: 3 / 4;
+  margin-top: 100px; /* xích cả khối xuống dưới xíu; đổi 24px / 48px nếu muốn */
+  margin-right: clamp(12px, 3vw, 78px); /* xích sang trái nhẹ nếu vẫn muốn */
+  animation: hover-slow 9s ease-in-out infinite alternate;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1px solid var(--accent);
+    border-radius: 50vw 50vw 4px 4px;
+    transform: translate(-14px, 14px); /* giảm nhẹ cho đỡ hở góc nhiều */
+  }
+
+  img {
+    position: relative;
     width: 100%;
-    padding: 0px 15%;
-    min-height: 700px;
-    background-image: url("../images/bg-dark.png");
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-attachment: fixed;
-    background-position: center;
+    height: 100%;
+    object-fit: cover;
+    object-position: 52% 28%; /* hạ/đẩy mặt và đầu cân hơn trong khung vòm */
+    border-radius: 50vw 50vw 4px 4px;
+  }
+}
+@keyframes hover-slow {
+  from { transform: translateY(-8px); }
+  to { transform: translateY(10px); }
 }
 
-.about-section .content {
-    text-align: left;
-    z-index: 2;
+@media (max-width: 860px) {
+  .hero {
+    grid-template-columns: 1fr;
+    align-content: center;
+    gap: 40px;
 
-    .social_icons {
-        display: flex;
-        flex-direction: row;
-        gap: 10px;
-        color: white;
+    h1 { font-size: clamp(2.2rem, 12.6vw, 5.5rem); }
+  }
 
-        svg {
-            font-size: 1.8em;
-        }
-    }
-
-    .mobile_social_icons {
-        display: none;
-    }
-
-    p {
-        font-size: 1.5em;
-        margin-block-start: 0px;
-        margin-block-end: 0px;
-    }
-
-    h1 {
-        font-size: 5em;
-        margin-block-start: 0px;
-        margin-block-end: 0px;
-    }
-}
-
-.about-section .image-wrapper {
-    z-index: 2;
-    img {
-        width: 150px;
-        border-radius: 50%;
-    }
-}
-
-.about p {
-    text-align: center;
-    padding-top: 30%;
-    padding-bottom: 30%;
-}
-
-@media screen {
-    @media (max-width: 567px) {
-        .nav-left{
-            padding-top: 20px;
-            float:left;
-        }
-
-        .nav-left img {
-            height: 35px
-        }
-
-        .nav-right {
-            float:right;
-        }
-
-        .nav-right li {
-            padding: 10px 15px;
-            list-style:none;
-            font-size:13px;
-            color:white;
-            width: 10%;
-        }
-
-        .nav-right ul {
-            list-style-type: none;
-            margin: 0px;
-            padding: 0px;
-        }
-
-        body {
-            width: 100%;
-        }
-
-        .about {
-            padding-left: 5%;
-            padding-right: 5%;
-            font-size: 12px;
-        }
-    }
-
-    @media (max-width:768px) {
-        .about-section h1 {
-            font-size: 4em !important;
-            text-align: left;
-        }
-
-        .about-section p {
-            text-align: left;
-        }
-
-        .container {
-            display: initial;
-        }
-
-        .social_icons {
-            display: none !important;
-        }
-
-        .mobile_social_icons {
-            padding-top: 10px;
-            display: flex !important;
-            flex-direction: row;
-            gap: 10px;
-            color: white;
-    
-            svg {
-                font-size: 1.8em;
-            }
-        }
-
-        .about-section {
-            padding-top: 150px;
-            display: block;
-            padding-left: 0px;
-            padding-right: 0px;
-        }
-
-        .about-section .content {
-            width: 90%;
-            padding-left: 5%;
-            padding-right: 5%;
-            padding-bottom: 5%;
-        }
-
-        .about-section .image-wrapper {
-            padding-left: 5%;
-            width: 100%;
-        }
-    }
+  .hero-portrait {
+    order: -1;
+    justify-self: start;
+    width: min(62vw, 280px);
+    margin-left: 18px;
+  }
 }

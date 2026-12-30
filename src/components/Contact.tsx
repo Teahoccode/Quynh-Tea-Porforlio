@@ -1,115 +1,49 @@
-import React, { useRef, useState } from 'react';
+import React, { FormEvent, useState } from 'react';
+import Reveal from './Reveal';
+import { links } from '../data/profile';
 import '../assets/styles/Contact.scss';
-import emailjs from '@emailjs/browser';
-import Box from '@mui/material/Box';
-import Button from '@mui/material/Button';
-import SendIcon from '@mui/icons-material/Send';
-import TextField from '@mui/material/TextField';
 
 function Contact() {
+  const [name, setName] = useState('');
+  const [message, setMessage] = useState('');
+  const [submitted, setSubmitted] = useState(false);
 
-  const [name, setName] = useState<string>('');
-  const [email, setEmail] = useState<string>('');
-  const [message, setMessage] = useState<string>('');
+  const nameError = submitted && !name.trim();
+  const messageError = submitted && !message.trim();
 
-  const [nameError, setNameError] = useState<boolean>(false);
-  const [emailError, setEmailError] = useState<boolean>(false);
-  const [messageError, setMessageError] = useState<boolean>(false);
-
-  const form = useRef();
-
-  const sendEmail = (e: any) => {
-    e.preventDefault();
-
-    setNameError(name === '');
-    setEmailError(email === '');
-    setMessageError(message === '');
-
-    /* Uncomment below if you want to enable the emailJS */
-
-    // if (name !== '' && email !== '' && message !== '') {
-    //   var templateParams = {
-    //     name: name,
-    //     email: email,
-    //     message: message
-    //   };
-
-    //   console.log(templateParams);
-    //   emailjs.send('service_id', 'template_id', templateParams, 'api_key').then(
-    //     (response) => {
-    //       console.log('SUCCESS!', response.status, response.text);
-    //     },
-    //     (error) => {
-    //       console.log('FAILED...', error);
-    //     },
-    //   );
-    //   setName('');
-    //   setEmail('');
-    //   setMessage('');
-    // }
+  // No server is involved: this opens the visitor's own email app with the message filled in.
+  const openEmail = (event: FormEvent) => {
+    event.preventDefault();
+    setSubmitted(true);
+    if (!name.trim() || !message.trim()) return;
+    const subject = encodeURIComponent(`Portfolio message from ${name.trim()}`);
+    window.location.href = `mailto:${links.email}?subject=${subject}&body=${encodeURIComponent(message)}`;
   };
 
   return (
-    <div id="contact">
-      <div className="items-container">
-        <div className="contact_wrapper">
-          <h1>Contact Me</h1>
-          <p>Got a project waiting to be realized? Let's collaborate and make it happen!</p>
-          <Box
-            ref={form}
-            component="form"
-            noValidate
-            autoComplete="off"
-            className='contact-form'
-          >
-            <div className='form-flex'>
-              <TextField
-                required
-                id="outlined-required"
-                label="Your Name"
-                placeholder="What's your name?"
-                value={name}
-                onChange={(e) => {
-                  setName(e.target.value);
-                }}
-                error={nameError}
-                helperText={nameError ? "Please enter your name" : ""}
-              />
-              <TextField
-                required
-                id="outlined-required"
-                label="Email / Phone"
-                placeholder="How can I reach you?"
-                value={email}
-                onChange={(e) => {
-                  setEmail(e.target.value);
-                }}
-                error={emailError}
-                helperText={emailError ? "Please enter your email or phone number" : ""}
-              />
-            </div>
-            <TextField
-              required
-              id="outlined-multiline-static"
-              label="Message"
-              placeholder="Send me any inquiries or questions"
-              multiline
-              rows={10}
-              className="body-form"
-              value={message}
-              onChange={(e) => {
-                setMessage(e.target.value);
-              }}
-              error={messageError}
-              helperText={messageError ? "Please enter the message" : ""}
-            />
-            <Button variant="contained" endIcon={<SendIcon />} onClick={sendEmail}>
-              Send
-            </Button>
-          </Box>
-        </div>
-      </div>
-    </div>
+    <section className="contact" id="contact" data-scene="dusk">
+      <Reveal className="contact-text">
+        <h2>Let's talk</h2>
+        <p>Want to collaborate on research or a project? Write to me.</p>
+        <ul>
+          <li><a href={`mailto:${links.email}`}>{links.email}</a></li>
+          <li><a href={links.kaggle} target="_blank" rel="noreferrer">kaggle.com/quynhtea</a></li>
+        </ul>
+      </Reveal>
+      <Reveal delay={120}>
+        <form onSubmit={openEmail} noValidate>
+          <label htmlFor="contact-name">Your name</label>
+          <input id="contact-name" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)}
+            aria-invalid={nameError} aria-describedby={nameError ? 'name-error' : undefined} />
+          {nameError && <p className="error" id="name-error">Please enter your name.</p>}
+          <label htmlFor="contact-message">Message</label>
+          <textarea id="contact-message" rows={6} value={message} onChange={(e) => setMessage(e.target.value)}
+            aria-invalid={messageError} aria-describedby={messageError ? 'message-error' : undefined} />
+          {messageError && <p className="error" id="message-error">Please write a message.</p>}
+          <button type="submit" className="button">Open in email app</button>
+        </form>
+      </Reveal>
+    </section>
   );
 }
 

@@ -1,0 +1,70 @@
+/* Space above and below the section */
+.work { padding-block: clamp(56px, 7vw, 104px); }
+
+/* Five photos scattered over 12 columns: three on top, two below, none on the same line.
+   grid-column = where a photo sits and how wide it is, margin-top = how far it hangs down. */
+.floating {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(28px, 3.5vw, 52px) clamp(20px, 2.6vw, 40px);
+}
+
+.floating-item {
+  &:nth-child(5n + 1) { grid-column: 1 / 5; }
+  &:nth-child(5n + 2) { grid-column: 5 / 9; margin-top: clamp(48px, 9vw, 130px); }
+  &:nth-child(5n + 3) { grid-column: 9 / 13; margin-top: clamp(12px, 2vw, 28px); }
+  &:nth-child(5n + 4) { grid-column: 2 / 6; }
+  &:nth-child(5n) { grid-column: 8 / 12; margin-top: clamp(16px, 3vw, 44px); }
+
+  /* Different speeds and directions, so the photos never move in step */
+  &:nth-child(5n + 1) .floating-card { --x: 8px; --y: -16px; --turn: -1deg; animation-duration: 9s; }
+  &:nth-child(5n + 2) .floating-card { --x: -10px; --y: 14px; --turn: 1.2deg; animation-duration: 11s; }
+  &:nth-child(5n + 3) .floating-card { --x: -6px; --y: -18px; --turn: 0.8deg; animation-duration: 8s; }
+  &:nth-child(5n + 4) .floating-card { --x: 12px; --y: 12px; --turn: 1deg; animation-duration: 12s; }
+  &:nth-child(5n) .floating-card { --x: -10px; --y: -14px; --turn: -1.2deg; animation-duration: 10s; }
+}
+
+.floating-card {
+  display: block;
+  text-decoration: none;
+  animation: float ease-in-out infinite alternate;
+
+  .photo {
+    aspect-ratio: 4 / 3;
+    margin-bottom: 14px;
+    box-shadow: 0 26px 60px -24px rgba(12, 3, 14, 0.85);
+    transition: transform 0.8s var(--ease);
+
+    &.is-square { aspect-ratio: 1; }
+    &.is-wide { aspect-ratio: 777 / 399; }
+  }
+
+  .photo img { transition: transform 1.4s var(--ease); }
+  h3 { font-size: clamp(1.2rem, 1.7vw, 1.5rem); transition: color 0.4s; }
+  .meta { margin-top: 6px; font-size: 0.98rem; }
+  .result { color: var(--accent); font-size: 0.98rem; font-weight: 500; }
+
+  /* A photo holds still while it is pointed at, so it is easy to click */
+  &:hover, &:focus-visible {
+    animation-play-state: paused;
+
+    .photo { transform: scale(1.03); }
+    .photo img { transform: scale(1.05); }
+    h3 { color: var(--accent); }
+  }
+}
+
+@keyframes float {
+  from { translate: 0 0; rotate: 0deg; }
+  to { translate: var(--x) var(--y); rotate: var(--turn); }
+}
+
+/* Phone: one column that sways left and right */
+@media (max-width: 720px) {
+  .floating { display: block; }
+
+  .floating-item:nth-child(n) { width: 80%; margin-top: 44px; }
+  .floating-item:nth-child(even) { margin-left: auto; }
+  .floating-item:first-child { margin-top: 0; }
+}

@@ -1,44 +1,52 @@
-import React, {useState, useEffect} from "react";
+import React, { useEffect, useState } from 'react';
 import {
   Main,
-  Timeline,
-  Expertise,
-  Project,
+  About,
+  Work,
+  Activities,
   Contact,
   Navigation,
   Footer,
-} from "./components";
-import FadeIn from './components/FadeIn';
+  Backdrop,
+  PostPage,
+} from './components';
+import { useHashRoute } from './hooks/useHashRoute';
+import { posts } from './data/posts';
 import './index.scss';
 
+const NAME = 'Nguyen Ngoc Quynh Thi';
+
 function App() {
-    const [mode, setMode] = useState<string>('dark');
+  const [mode, setMode] = useState<'dark' | 'light'>('dark');
+  const slug = useHashRoute();
 
-    const handleModeChange = () => {
-        if (mode === 'dark') {
-            setMode('light');
-        } else {
-            setMode('dark');
-        }
-    }
+  useEffect(() => {
+    document.documentElement.dataset.mode = mode;
+  }, [mode]);
 
-    useEffect(() => {
-        window.scrollTo({top: 0, left: 0, behavior: 'smooth'});
-      }, []);
+  useEffect(() => {
+    const post = posts.find((item) => item.slug === slug);
+    document.title = post ? `${post.title} | ${NAME}` : NAME;
+  }, [slug]);
 
-    return (
-    <div className={`main-container ${mode === 'dark' ? 'dark-mode' : 'light-mode'}`}>
-        <Navigation parentToChild={{mode}} modeChange={handleModeChange}/>
-        <FadeIn transitionDuration={700}>
-            <Main/>
-            <Expertise/>
-            <Timeline/>
-            <Project/>
-            <Contact/>
-        </FadeIn>
-        <Footer />
-    </div>
-    );
+  return (
+    <>
+      <Backdrop page={slug} />
+      <Navigation mode={mode} modeChange={() => setMode(mode === 'dark' ? 'light' : 'dark')} />
+      {slug === null ? (
+        <main key="home">
+          <Main />
+          <About />
+          <Work />
+          <Activities />
+          <Contact />
+        </main>
+      ) : (
+        <PostPage key={slug} slug={slug} />
+      )}
+      <Footer />
+    </>
+  );
 }
 
 export default App;

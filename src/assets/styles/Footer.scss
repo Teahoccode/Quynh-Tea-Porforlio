@@ -1,15 +1,11 @@
 footer {
-    text-align: center;
-    padding-top: 50px;
-    padding-bottom: 50px;
-
-    svg {
-        width: 1.1em !important;
-        height: 1.1em !important;
-        margin-right: 10px;
-    }
-
-    p {
-        font-size: 0.8em;
-    }
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 28px var(--gutter);
+  border-top: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 60%, transparent);
+  font-size: 0.92rem;
 }
