@@ -2,7 +2,7 @@
   "name": "react-portfolio-template",
   "version": "0.1.0",
   "private": true,
-  "homepage": "https://github.com/Teahoccode/Quynh-Tea-Porforlio.git",
+  "homepage": "https://teahoccode.github.io/Quynh-Tea-Porforlio",
   "dependencies": {
     "@emailjs/browser": "^5.0.3",
     "@emotion/react": "^11.11.4",
@@ -55,7 +55,8 @@
     ]
   },
   "devDependencies": {
-    "@types/react-vertical-timeline-component": "^3.3.6"
+    "@types/react-vertical-timeline-component": "^3.3.6",
+    "gh-pages": "^6.3.0"
   },
   "allowScripts": {
     "@fortawesome/fontawesome-svg-core@6.5.2": true
