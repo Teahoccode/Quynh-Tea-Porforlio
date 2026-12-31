@@ -10,6 +10,8 @@ export interface BackupImage { id: string; type: string; iv: string; data: strin
 const DATABASE = 'private-space';
 const STORE = 'images';
 const LONGEST_SIDE = 1800;
+/** The online space refuses anything much larger. Only animated pictures ever get near it. */
+const LARGEST_FILE = 8 * 1024 * 1024;
 const KEEP_UNUSED = 7 * 24 * 60 * 60 * 1000;
 
 const openDatabase = () => new Promise<IDBDatabase>((resolve, reject) => {
@@ -37,7 +39,7 @@ async function transact<T>(mode: IDBTransactionMode, work: (store: IDBObjectStor
 
 /** Smaller copy of a photo. Redrawing it also drops hidden details such as the place it was taken. */
 export async function shrinkImage(file: Blob): Promise<Blob> {
-  if (file.type === 'image/gif') return file; // redrawing would stop the animation
+  if (file.type === 'image/gif' && file.size <= LARGEST_FILE) return file; // redrawing stops the animation
   const bitmap = await createImageBitmap(file);
   const scale = Math.min(1, LONGEST_SIDE / Math.max(bitmap.width, bitmap.height));
   const canvas = document.createElement('canvas');
@@ -60,6 +62,15 @@ export async function saveImage(id: string, image: Blob, key: string) {
 export async function readImage(id: string, key: string): Promise<Blob | null> {
   const stored = await transact<StoredImage | undefined>('readonly', (store) => store.get(id));
   return stored ? new Blob([await unsealBytes(key, stored.iv, stored.data)], { type: stored.type }) : null;
+}
+
+/** Encrypts every picture that has one key again with another key. All others are left alone. */
+export async function rekeyImages(from: string, to: string) {
+  const ids = (await transact<IDBValidKey[]>('readonly', (store) => store.getAllKeys())) || [];
+  for (const id of ids.map(String)) {
+    const image = await readImage(id, from).catch(() => null);
+    if (image) await saveImage(id, image, to);
+  }
 }
 
 /** Encrypted pictures as text, for the backup file */

@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { PrivateSpace } from '../../hooks/usePrivateSpace';
+import { OnlineState } from '../../lib/online-sync';
 import { LoadImage } from './PrivatePicture';
 import { ListName, PrivateData, today } from '../../data/private-space';
 import { keptDays } from '../../data/private-year';
@@ -20,6 +21,8 @@ export interface ListProps {
   remove: (list: ListName, id: string) => void;
   addImage: (file: Blob) => Promise<string>;
   loadImage: LoadImage;
+  /** Counts, per journal page, how often another device changed it while it was open here */
+  revisions: Record<string, number>;
 }
 
 const tabs = [
@@ -30,7 +33,17 @@ const tabs = [
   { id: 'year', label: 'My year', View: MyYear },
 ];
 
-const saveLabels = { saved: 'Saved', saving: 'Saving...', failed: 'Not saved: this browser refused to store it. Copy your text before leaving.' };
+const saveLabels = { saving: 'Saving...', failed: 'Not saved: this browser refused to store it. Copy your text before leaving.' };
+
+/** Shown once the words are safe in this browser; `off` is a site without an online space */
+const onlineLabels: Record<OnlineState, string> = {
+  off: 'Saved',
+  sending: 'Saved here, sending...',
+  synced: 'Saved online',
+  offline: 'Saved here. It goes online when the connection is back.',
+  'other-password': 'Saved in this browser only: the online space has another password. Lock, then unlock with that one.',
+  'pictures-missing': 'Words saved online. Some pictures are not sent yet.',
+};
 
 function PrivatePage({ space }: { space: PrivateSpace }) {
   const { data, update } = space;
@@ -106,7 +119,7 @@ function PrivatePage({ space }: { space: PrivateSpace }) {
           </p>
           <div className="room-tools">
             <button type="button" className="button" onClick={space.lock}>Lock</button>
-            <span className={`save-state is-${space.saveState}`} role="status">{saveLabels[space.saveState]}</span>
+            <span className={`save-state is-${space.saveState}`} role="status">{space.saveState === 'saved' ? onlineLabels[space.onlineState] : saveLabels[space.saveState]}</span>
           </div>
         </div>
       </div>
@@ -117,7 +130,7 @@ function PrivatePage({ space }: { space: PrivateSpace }) {
           ))}
         </nav>
         <div className="private-view" key={tab}>
-          <View data={data} update={update} remove={remove} addImage={space.addImage} loadImage={space.loadImage} />
+          <View data={data} update={update} remove={remove} addImage={space.addImage} loadImage={space.loadImage} revisions={space.revisions} />
         </div>
         <SafetyPanel space={space} />
       </div>

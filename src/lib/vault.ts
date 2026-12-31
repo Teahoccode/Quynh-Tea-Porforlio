@@ -50,6 +50,17 @@ async function deriveKey(password: string, salt: string, iterations: number): Pr
 
 export const createKey = (password: string) => deriveKey(password, toBase64(randomBytes(16)), ITERATIONS);
 
+/**
+ * What the online space asks for instead of the password. It is made with a different salt than the key,
+ * so whoever sees it still cannot read anything.
+ */
+export async function accessToken(password: string, { salt, iterations }: Pick<VaultFile, 'salt' | 'iterations'>) {
+  const encode = (text: string) => new TextEncoder().encode(text);
+  const base = await crypto.subtle.importKey('raw', encode(password.normalize('NFKC')), 'PBKDF2', false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: encode(`online access ${salt}`), iterations }, base, 256);
+  return toBase64(new Uint8Array(bits));
+}
+
 export async function seal({ key, salt, iterations }: VaultKey, content: unknown): Promise<VaultFile> {
   const iv = randomBytes(12); // must be new for every save
   const data = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(JSON.stringify(content)));

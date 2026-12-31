@@ -9,7 +9,7 @@ import { ListProps } from './PrivatePage';
 // The editor is large, so visitors of the portfolio never download it
 const NoteEditor = lazy(() => import('./NoteEditor'));
 
-function Journal({ data, update, remove, addImage, loadImage }: ListProps) {
+function Journal({ data, update, remove, addImage, loadImage, revisions }: ListProps) {
   const [openId, setOpenId] = useState<string | null>(null);
   const adding = useRef(false);
   const entry = data.journal.find((item) => item.id === openId);
@@ -57,7 +57,7 @@ function Journal({ data, update, remove, addImage, loadImage }: ListProps) {
             document.querySelector<HTMLElement>('.note-text')?.focus();
           }} />
         <Suspense fallback={<p className="meta">Opening the page...</p>}>
-          <NoteEditor key={entry.id} content={pageOf(entry)} onChange={(doc, text) => edit({ doc, text })} addImage={addImage} loadImage={loadImage}
+          <NoteEditor key={`${entry.id}-${revisions[entry.id] || 0}`} content={pageOf(entry)} onChange={(doc, text) => edit({ doc, text })} addImage={addImage} loadImage={loadImage}
             onAdding={(value) => { adding.current = value; }} addLater={(pictures) => addLater(entry.id, pictures)} />
         </Suspense>
       </div>

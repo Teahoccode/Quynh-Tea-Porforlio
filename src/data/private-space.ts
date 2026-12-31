@@ -22,12 +22,14 @@ export interface PrivateData {
   backupOn: string;
   /** Key of the encrypted pictures, made with the first picture */
   pictureKey: string;
+  /** Lets the copy on the owner's computer read the encrypted online space */
+  copyCode: string;
 }
 
 export type ListName = 'journal' | 'tasks' | 'wishes' | 'wins' | 'specialDays';
 
 export const emptyData: PrivateData = {
-  journal: [], tasks: [], wishes: [], wins: [], specialDays: [], moods: {}, backupOn: '', pictureKey: '',
+  journal: [], tasks: [], wishes: [], wins: [], specialDays: [], moods: {}, backupOn: '', pictureKey: '', copyCode: '',
 };
 
 export const readData = (content: unknown): PrivateData => ({ ...emptyData, ...(content as Partial<PrivateData>) });
