@@ -1,6 +1,7 @@
 import React, { lazy, Suspense, useRef, useState } from 'react';
 import type { JSONContent } from '@tiptap/core';
-import { Entry, newId, pageOf, picturesIn, showDate, today } from '../../data/private-space';
+import { Entry, MONTHS, newId, pageOf, picturesIn, today } from '../../data/private-space';
+import { moodLabel } from '../../data/private-year';
 import PrivatePicture from './PrivatePicture';
 import Today from './Today';
 import { ListProps } from './PrivatePage';
@@ -75,10 +76,15 @@ function Journal({ data, update, remove, addImage, loadImage }: ListProps) {
       <ul className="entries">
         {entries.map((item) => {
           const [picture] = picturesIn([item]);
+          const [year, month, date] = item.date.split('-');
+          const mood = data.moods[item.date];
           return (
             <li key={item.id}>
               <button type="button" onClick={() => setOpenId(item.id)}>
-                <span className="meta">{showDate(item.date)}</span>
+                <span className="entry-day">
+                  <b>{Number(date)}</b> {MONTHS[Number(month) - 1]} {year}
+                  {mood && <i className={`mood mood-${mood}`} title={moodLabel(mood)}><span aria-hidden="true">{moodLabel(mood)?.[0]}</span><span className="visually-hidden">Mood: {moodLabel(mood)}</span></i>}
+                </span>
                 <strong>{item.title || 'Untitled'}</strong>
                 <span className="excerpt">{item.text.slice(0, 200)}</span>
                 {picture && <span className="thumb"><PrivatePicture id={picture} alt="" load={loadImage} /></span>}

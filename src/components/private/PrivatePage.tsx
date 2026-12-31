@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { PrivateSpace } from '../../hooks/usePrivateSpace';
 import { LoadImage } from './PrivatePicture';
-import { ListName, PrivateData } from '../../data/private-space';
+import { ListName, PrivateData, today } from '../../data/private-space';
+import { keptDays } from '../../data/private-year';
 import { canEncrypt } from '../../lib/vault';
 import PrivateGate from './PrivateGate';
 import Journal from './Journal';
@@ -9,6 +10,7 @@ import Wins from './Wins';
 import TodoList from './TodoList';
 import BucketList from './BucketList';
 import MyYear from './MyYear';
+import RoomWindow from './RoomWindow';
 import SafetyPanel from './SafetyPanel';
 import '../../assets/styles/Private.scss';
 
@@ -54,7 +56,12 @@ function PrivatePage({ space }: { space: PrivateSpace }) {
   }
 
   if (!data) {
-    return <main className="private" data-scene="blue"><PrivateGate key={String(space.exists)} space={space} /></main>;
+    return (
+      <main className="private room is-locked" data-scene="blue">
+        <RoomWindow data={null} />
+        <PrivateGate key={String(space.exists)} space={space} />
+      </main>
+    );
   }
 
   const remove = (list: ListName, id: string) => {
@@ -80,26 +87,40 @@ function PrivatePage({ space }: { space: PrivateSpace }) {
     });
   };
 
+  const now = today();
+  const [year, month, date] = now.split('-').map(Number);
+  const day = new Date(year, month - 1, date);
+  const kept = keptDays(data, now).length;
   const { View } = tabs.find((item) => item.id === tab)!;
 
   return (
-    <main className="private" data-scene="blue">
-      <div className="private-head">
-        <h1 data-page-title tabIndex={-1}>Private space</h1>
-        <div>
-          <span className={`save-state is-${space.saveState}`} role="status">{saveLabels[space.saveState]}</span>
-          <button type="button" className="button" onClick={space.lock}>Lock</button>
+    <main className="private room" data-scene="blue">
+      <div className="room-side">
+        <RoomWindow data={data} />
+        <div className="room-day">
+          <h1 data-page-title tabIndex={-1}>
+            <span>{day.toLocaleDateString('en-GB', { weekday: 'long' })}</span> {day.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })}
+          </h1>
+          <p className="meta">
+            {kept ? `${kept} ${kept === 1 ? 'day' : 'days'} kept in ${year}, each one a star.` : 'Write, add a win or mark your mood, and today becomes a star.'}
+          </p>
+          <div className="room-tools">
+            <button type="button" className="button" onClick={space.lock}>Lock</button>
+            <span className={`save-state is-${space.saveState}`} role="status">{saveLabels[space.saveState]}</span>
+          </div>
         </div>
       </div>
-      <nav className="private-tabs" aria-label="Private space">
-        {tabs.map(({ id, label }) => (
-          <button key={id} type="button" aria-current={id === tab ? 'page' : undefined} onClick={() => setTab(id)}>{label}</button>
-        ))}
-      </nav>
-      <div className="private-view" key={tab}>
-        <View data={data} update={update} remove={remove} addImage={space.addImage} loadImage={space.loadImage} />
+      <div className="room-main">
+        <nav className="private-tabs" aria-label="My space">
+          {tabs.map(({ id, label }) => (
+            <button key={id} type="button" aria-current={id === tab ? 'page' : undefined} onClick={() => setTab(id)}>{label}</button>
+          ))}
+        </nav>
+        <div className="private-view" key={tab}>
+          <View data={data} update={update} remove={remove} addImage={space.addImage} loadImage={space.loadImage} />
+        </div>
+        <SafetyPanel space={space} />
       </div>
-      <SafetyPanel space={space} />
       <div className="undo" role="status">
         {undo && <p>Deleted. <button type="button" className="text-button" onClick={undo.run}>Undo</button> <button type="button" className="text-button" onClick={() => setUndo(null)}>Dismiss</button></p>}
       </div>

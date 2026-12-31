@@ -5,7 +5,7 @@ import { TextDecoder, TextEncoder } from 'util';
 import App from './App';
 import { createKey, parseVault, seal, unlock, WrongPassword } from './lib/vault';
 import { emptyData, pageOf, picturesIn, readData, today } from './data/private-space';
-import { countdown, daysBetween, inYear, nextTime, onThisDay, reviewYear, specialOn } from './data/private-year';
+import { countdown, daysBetween, inYear, keptDays, moonPhase, nextTime, onThisDay, reviewYear, specialOn } from './data/private-year';
 import { ACTIVE_KEY, parseBackup, STORAGE_KEY } from './hooks/usePrivateSpace';
 
 const PASSWORD = 'mật khẩu của mình';
@@ -260,4 +260,25 @@ test('the review claims no favourite when there is a tie, and erased pages do no
 test('a space saved before these lists existed still opens', () => {
   const old = readData({ journal: [], tasks: [], wishes: [], backupOn: '', pictureKey: '' });
   expect([old.wins, old.specialDays, old.moods]).toEqual([[], [], {}]);
+});
+
+test('the window has one star for each day kept this year, and the real moon', () => {
+  const data = {
+    ...emptyData,
+    journal: [{ id: 'a', date: '2026-03-01', title: 'A', text: '' }, { id: 'b', date: '2026-03-02', title: '', text: '' }, { id: 'c', date: '2025-03-01', title: 'C', text: '' }],
+    wins: [{ id: 'w', text: 'W', date: '2026-03-01' }, { id: 'x', text: 'Later', date: '2026-12-31' }],
+    moods: { '2026-01-05': 'calm' } as const,
+  };
+  expect(keptDays(data, '2026-12-30')).toEqual([{ day: '2026-01-05', win: false }, { day: '2026-03-01', win: true }]);
+  expect(Math.abs(moonPhase('2026-01-03') - 0.5)).toBeLessThan(0.04); // full moon
+  const fromNew = moonPhase('2026-02-17'); // new moon
+  expect(Math.min(fromNew, 1 - fromNew)).toBeLessThan(0.04);
+});
+
+test('marking a mood lights a star right away', async () => {
+  render(<App />);
+  await createSpace();
+  expect(screen.getByRole('img', { name: /with 0 stars/ })).toBeInTheDocument();
+  press('Happy');
+  expect(screen.getByRole('img', { name: /with 1 star,.*happy/ })).toBeInTheDocument();
 });

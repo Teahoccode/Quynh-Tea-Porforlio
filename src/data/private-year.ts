@@ -57,6 +57,28 @@ export const allWins = (data: PrivateData): (Win & { wish?: boolean })[] => [
 
 const written = (entry: Entry) => !!(entry.title.trim() || entry.text.trim() || picturesIn([entry]).length);
 
+/** Days of this year with a page, a win or a mood, up to and including `now` */
+export const keptDays = (data: PrivateData, now: string) => {
+  const kept: Record<string, boolean> = {}; // day -> was there a win
+  data.journal.filter(written).forEach(({ date }) => { kept[date] = kept[date] || false; });
+  Object.keys(data.moods).forEach((day) => { kept[day] = kept[day] || false; });
+  allWins(data).forEach(({ date }) => { kept[date] = true; });
+  return Object.keys(kept)
+    .filter((day) => day.slice(0, 4) === now.slice(0, 4) && day <= now)
+    .sort()
+    .map((day) => ({ day, win: kept[day] }));
+};
+
+const LUNAR_MONTH = 29.530588853; // days
+const NEW_MOON = Date.UTC(2000, 0, 6, 18, 14);
+
+/** 0 is a new moon, 0.5 a full moon */
+export const moonPhase = (day: string) => {
+  const [year, month, date] = parts(day);
+  const age = ((Date.UTC(year, month - 1, date, 12) - NEW_MOON) / 86400000 / LUNAR_MONTH) % 1;
+  return (age + 1) % 1;
+};
+
 /** Pages and wins from this day in earlier years, newest first */
 export const onThisDay = (data: PrivateData, now: string) => {
   const earlier = ({ date }: { date: string }) => date < now && date.slice(4) === now.slice(4) && date.slice(0, 4) !== now.slice(0, 4);
