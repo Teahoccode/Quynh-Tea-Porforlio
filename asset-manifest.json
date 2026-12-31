@@ -1,21 +1,21 @@
 {
   "files": {
-    "main.css": "/Quynh-Tea-Porforlio/static/css/main.04f2d7dd.css",
-    "main.js": "/Quynh-Tea-Porforlio/static/js/main.a4f41959.js",
+    "main.css": "/Quynh-Tea-Porforlio/static/css/main.fa156b85.css",
+    "main.js": "/Quynh-Tea-Porforlio/static/js/main.69c5e775.js",
     "static/js/308.b6300f9f.chunk.js": "/Quynh-Tea-Porforlio/static/js/308.b6300f9f.chunk.js",
     "static/js/453.b05d8aa5.chunk.js": "/Quynh-Tea-Porforlio/static/js/453.b05d8aa5.chunk.js",
     "static/js/825.9871bd1f.chunk.js": "/Quynh-Tea-Porforlio/static/js/825.9871bd1f.chunk.js",
     "static/media/avatar.jpg": "/Quynh-Tea-Porforlio/static/media/avatar.86509b5779d0435ed0dd.jpg",
     "static/media/bg-dark.jpg": "/Quynh-Tea-Porforlio/static/media/bg-dark.f465acc647f13ae8f868.jpg",
     "index.html": "/Quynh-Tea-Porforlio/index.html",
-    "main.04f2d7dd.css.map": "/Quynh-Tea-Porforlio/static/css/main.04f2d7dd.css.map",
-    "main.a4f41959.js.map": "/Quynh-Tea-Porforlio/static/js/main.a4f41959.js.map",
+    "main.fa156b85.css.map": "/Quynh-Tea-Porforlio/static/css/main.fa156b85.css.map",
+    "main.69c5e775.js.map": "/Quynh-Tea-Porforlio/static/js/main.69c5e775.js.map",
     "308.b6300f9f.chunk.js.map": "/Quynh-Tea-Porforlio/static/js/308.b6300f9f.chunk.js.map",
     "453.b05d8aa5.chunk.js.map": "/Quynh-Tea-Porforlio/static/js/453.b05d8aa5.chunk.js.map",
     "825.9871bd1f.chunk.js.map": "/Quynh-Tea-Porforlio/static/js/825.9871bd1f.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.04f2d7dd.css",
-    "static/js/main.a4f41959.js"
+    "static/css/main.fa156b85.css",
+    "static/js/main.69c5e775.js"
   ]
 }
